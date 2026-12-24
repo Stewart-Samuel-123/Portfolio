@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stewart S portfolio</title>
+<meta name="claude:search" content="Portfolio of Stewart S, a story-driven video editor in Bengaluru. Featured brand films, long-form and AI-generated work with stills, credits and view counts, then more short-form videos and contact links. Dark, cinematic layout.">
+<meta name="description" content="Stewart S, story-driven video editor in Bengaluru. Brand films, pranks, long-form and AI-generated work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d0d;--ink:#f1eee8;--soft:#aaa79f;--line:#2b2c2b;--red:#f2573f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#1a1b1b}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.num{font-stretch:75%;font-weight:600;line-height:1}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pad{padding-inline:max(5vw,18px)}
+header{position:relative;min-height:min(100svh,1000px);display:grid;align-content:space-between;isolation:isolate}
+header>img{position:absolute;inset:0;z-index:-2;object-position:36% 100%}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0d0d99,#0c0d0d00 26%,#0c0d0d00 42%,#0c0d0dd9 80%,#0c0d0d)}
+nav{display:flex;justify-content:space-between;gap:20px;padding-block:14px}
+nav div{display:flex;gap:22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;padding-block:40px 48px}
+h1{font-size:clamp(64px,9.5vw,150px);line-height:.84;margin-left:-.03em}
+.role{font-size:clamp(20px,2.1vw,28px);font-weight:500;margin-top:20px}
+.say{max-width:34em;margin-top:8px}
+.views{text-align:right}.views .num{display:block;font-size:clamp(56px,7vw,104px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid #f1eee866;border-radius:2px;background:none;color:var(--ink);font:500 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#170603}
+.btn.main:hover{background:#ff705a}
+.film{padding-block:clamp(56px,8vw,120px)}
+.film+.film{border-top:1px solid var(--line)}
+.shots{display:grid;gap:8px;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.shots img{aspect-ratio:16/9}
+.shots img:first-child{grid-row:1/3}
+.film:nth-child(even) .shots{grid-template-columns:1fr 2fr}
+.film:nth-child(even) .shots img:first-child{grid-column:2}
+.film:nth-child(even) .shots img:nth-child(2){grid-column:1;grid-row:1}
+.film:nth-child(even) .shots img:nth-child(3){grid-column:1;grid-row:2}
+.info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 6vw;margin-top:30px}
+h2{font-size:clamp(38px,5vw,72px)}
+.line{font-size:clamp(18px,1.7vw,22px);line-height:1.42;margin-top:16px;max-width:32em}
+.fig{font-size:clamp(44px,5vw,72px);display:block}
+.soft{color:var(--soft)}
+.credit{margin-top:18px}
+.tall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:5vw;align-items:center}
+.tall .info{display:block;margin:0}.tall .stat{margin-top:32px}
+.tall .shots{grid-template:none;grid-template-columns:repeat(3,minmax(0,1fr));order:2}
+.tall .shots img,.tall .shots img:first-child{aspect-ratio:9/16;grid-area:auto!important}
+.film.v .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more{background:#151616;padding-block:clamp(56px,8vw,110px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 14px;margin-top:36px}
+.grid img{height:auto;aspect-ratio:4/5;object-position:50% 45%}
+.grid h3{font-size:26px;margin-top:14px}
+.grid p{margin-top:6px;font-size:16px;line-height:1.4}
+.grid .btn{margin-top:12px}
+.wide{grid-column:1/-1}.wide img{aspect-ratio:21/9;object-position:50% 60%}
+footer{padding-block:clamp(64px,9vw,130px) 40px}
+footer h2{font-size:clamp(44px,8vw,120px);max-width:9em}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.foot dt{color:var(--soft)}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:64px 16px 16px;background:#050505f2;color:var(--ink)}
+dialog[open]{display:grid;place-items:center}
+dialog iframe,dialog video{background:#000;border:0;width:min(100%,calc((100dvh - 90px)*var(--r)));aspect-ratio:var(--r)}
+dialog .btn{position:absolute;top:10px;right:16px}
+@media(max-width:820px){
+ header>img{height:74%;object-position:42% 50%}
+ header::after{background:linear-gradient(#0c0d0d99,#0c0d0d00 22%,#0c0d0d00 38%,#0c0d0dd0 60%,#0c0d0d 73%)}
+ .intro,.info,.tall{grid-template-columns:minmax(0,1fr)}
+ .views{text-align:left}
+ .shots,.film:nth-child(even) .shots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .shots img:first-child,.film:nth-child(even) .shots img:first-child{grid-area:1/1/2/3}
+ .film:nth-child(even) .shots img:nth-child(2){grid-area:2/1}.film:nth-child(even) .shots img:nth-child(3){grid-area:2/2}
+ .tall .shots{order:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wide img{aspect-ratio:4/3}
+ .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <img src="stills/adla-hero.jpg" alt="Still from Adla Badli Ka Badla: a woman in a denim jacket looking across a go-kart track" fetchpriority="high">
+ <nav class="pad"><a href="#work">Work</a><div><a href="https://www.linkedin.com/in/stewart-s-b13340251/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a></div></nav>
+ <div class="intro pad">
+  <div><h1>Stewart S</h1><p class="role">Story-driven video editor, Bengaluru</p>
+  <p class="say">I edit cinematic brand films, pranks, long-form and AI-generated work. Open to full-time roles.</p>
+  <div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="mailto:stewartsamuel2k1@gmail.com">Email me</a></div></div>
+  <p class="views"><span class="num">36M+</span>views across videos I’ve edited</p>
+ </div>
+</header>
+<main>
+ <div id="work" class="pad"></div>
+ <section class="more pad"><h2>More short-form work</h2><div class="grid" id="grid"></div></section>
+</main>
+<footer id="contact" class="pad">
+ <h2>Need an editor for your next story?</h2>
+ <div class="btns"><a class="btn main" href="mailto:stewartsamuel2k1@gmail.com">stewartsamuel2k1@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/stewart-s-b13340251/" target="_blank" rel="noopener">LinkedIn</a></div>
+ <dl class="foot"><div><dt>Experience</dt><dd>Professional video editor since May 2026</dd></div><div><dt>Editing and animation</dt><dd>Premiere Pro, After Effects</dd></div><div><dt>AI video and voice</dt><dd>Higgsfield, ElevenLabs, Claude Code</dd></div><div><dt>Looking for</dt><dd>Full-time roles, based in Bengaluru</dd></div></dl>
+</footer>
+<dialog id="player" aria-label="Video player"><button class="btn" id="close">Close</button><div id="frame" style="display:contents"></div></dialog>
+<script src="links.js"></script>
+<script>
+{
+const films=[
+ {id:'adla',t:'Adla Badli Ka Badla',b:'Charged, live-action brand film',l:'My first video for Charged. It reached 35.2M views across Instagram and YouTube.',n:'35.2M',s:'views: 28.2M on Instagram, 7M on YouTube',c:'Edit, subtitles, zap overlay animation',i:['adla-1','adla-2','adla-3'],r:'9/16'},
+ {id:'gojo',demo:1,t:'Gojo anime',b:'Charged, AI-generated demo film',l:'Kept one character consistent from shot to shot in a fully AI-generated film.',n:'100% AI',s:'footage, cut by hand in Premiere Pro',c:'AI direction, edit',i:['gojo-1','gojo-2','gojo-3'],r:'16/9'},
+ {id:'baju',t:'Baju Sarak',b:'Charged, live-action brand film',l:'The first video for Charged’s Mumbai launch. It passed 1M views across YouTube and Instagram.',n:'1M+',s:'views: 989K on YouTube, 49.1K on Instagram',c:'Edit, subtitles, zap overlay animation',i:['baju-1','baju-2','baju-3'],r:'9/16'},
+ {id:'lumio',t:'Lumio Aura 5',b:'Lumio, long-form product film',l:'Turned technical sound features into something easy to follow, using text animation and motion graphics across a 9-minute film.',n:'273K',s:'views on YouTube',c:'Edit, text animation, animated elements, AI visuals',i:['lumio-1','lumio-2','lumio-3'],r:'16/9'},
+ {id:'fanta',tall:1,t:'Fined to Be a Cutie',b:'Fanta, prank film',l:'A prank film where everything depends on the reveal, so I built the edit around that moment.',n:'258K',s:'views on Instagram',c:'Edit, subtitles, animated assets and elements',i:['fanta-1','fanta-2','fanta-3'],r:'9/16'}];
+const more=[
+ {id:'liveanime',demo:1,wide:1,t:'Live action + Anime',b:'Charged, AI-generated demo film',r:'4/3'},
+ {id:'skater',t:'OG Skater',b:'Charged, improv ad. 53K views',r:'9/16'},
+ {id:'shooter',t:'Farthest Shooter',b:'Charged, challenge video',r:'9/16'},
+ {id:'bts',t:'Musical Chair',b:'Charged, behind the scenes',r:'9/16'},
+ {id:'running',t:'Running',b:'Charged, challenge video',r:'9/16'},
+ {id:'vox1',t:'Vox Pop 1',b:'Charged, street interviews',r:'9/16'},
+ {id:'vox2',t:'Vox Pop 2',b:'Charged, street interviews',r:'9/16'}];
+const show=v=>!v.demo||window.SHOW_DEMO_FILMS, L=window.LINKS||{};
+const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href.replace(/"/g,'%22'):''}catch{return ''}};
+const embed=l=>{let m;
+ if(m=(l.youtube||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';
+ if(m=(l.vimeo||'').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(m[2]?'&h='+m[2]:'');
+ return ''};
+const watch=v=>{const l=L[v.id]||{},e=embed(l)||(/^videos\/[\w-]+\.mp4$/.test(l.file||'')?l.file:''),ig=safe(l.instagram);
+ return e||ig?`<div class="btns">${e?`<button class="btn main" data-e="${e.replace(/&/g,'&amp;')}" data-r="${v.r}" data-t="${v.t}">Play video</button>`:''}${ig?`<a class="btn${e?'':' main'}" href="${ig}" target="_blank" rel="noopener">Watch on Instagram</a>`:''}</div>`:'<p class="soft">Video link coming soon</p>'};
+const pic=(n,t)=>`<img src="stills/${n}.jpg" alt="Still from ${t}" loading="lazy">`;
+document.getElementById('work').innerHTML=films.filter(show).map(v=>`<article class="film ${v.tall?'tall':''}"><div class="shots">${v.i.map(n=>pic(n,v.t)).join('')}</div><div class="info"><div><h2>${v.t}</h2><p class="soft" style="margin-top:10px">${v.b}</p><p class="line">${v.l}</p></div><div class="stat"><span class="num fig">${v.n}</span><p>${v.s}</p><p class="credit"><span class="soft">My role:</span> ${v.c}</p><div style="margin-top:18px">${watch(v)}</div></div></div></article>`).join('');
+document.getElementById('grid').innerHTML=more.filter(show).map(v=>`<article class="${v.wide?'wide':''}">${pic(v.id,v.t)}<h3>${v.t}</h3><p class="soft">${v.b}</p>${watch(v)}</article>`).join('');
+const d=document.getElementById('player'),f=document.getElementById('frame');
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b)return;
+ const own=b.dataset.e.startsWith('videos/'),x=document.createElement(own?'video':'iframe');x.src=b.dataset.e;x.title=b.dataset.t;
+ if(own){x.controls=x.autoplay=x.playsInline=true;x.controlsList='nodownload'}else{x.allow='autoplay; fullscreen; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}
+ d.style.setProperty('--r',b.dataset.r);f.replaceChildren(x);d.showModal()});
+document.getElementById('close').onclick=()=>d.close();
+d.onclose=()=>f.replaceChildren();
+}
+</script>
+</body>
+</html>
