@@ -35,6 +35,7 @@ h1{font-size:clamp(64px,9.5vw,150px);line-height:.84;margin-left:-.03em}
 .views .num{display:block;font-size:clamp(56px,7vw,104px)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid #f1eee866;border-radius:2px;background:none;color:var(--ink);font:500 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.all{display:flex;width:max-content;margin:clamp(40px,4.5vw,64px) auto 0}
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--red);border-color:var(--red);color:#170603}
 .btn.main:hover{background:#ff705a}
@@ -70,9 +71,14 @@ h2{font-size:clamp(38px,5vw,72px)}
 .soft{color:var(--soft)}
 .credit{margin-top:18px}
 .tall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:5vw;align-items:center}
+.flip.tall{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:clamp(64px,7vw,104px)}.flip.tall .shots{order:0}.flip .fig{font-size:clamp(34px,3.4vw,50px)}
 .tall .info{display:block;margin:0}.tall .stat{margin-top:32px}
 .tall .shots{grid-template:none;grid-template-columns:repeat(3,minmax(0,1fr));order:2}
 .tall .shots img,.tall .shots img:first-child{aspect-ratio:9/16;grid-area:auto!important}
+.own{padding-block:clamp(56px,8vw,110px);border-bottom:1px solid var(--line)}
+.own h3{font-size:clamp(32px,3.6vw,54px)}#own{display:grid;gap:clamp(56px,7vw,104px);margin-block:clamp(30px,4vw,52px) clamp(40px,5vw,64px)}
+.own .tall .shots img,.own .tall .shots img:first-child{aspect-ratio:4/5}
+.side{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:5vw;align-items:center}.side .info{display:block;margin:0}.side .stat{margin-top:24px}
 .more{background:#151616;padding-block:clamp(56px,8vw,110px)}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 14px;margin-top:36px}
 .grid article{grid-column:span 2}.grid article.half{grid-column:span 3}
@@ -90,6 +96,8 @@ h2{font-size:clamp(38px,5vw,72px)}
 .tall .shots .pv{grid-area:auto}
 .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .pv.on video{opacity:1}
+/* Secret Fanta was shot flat and hazy: deeper shadows, softer whites */
+article[data-id^=secret] img,article[data-id^=secret] video,#frame video[src*=secret]{filter:brightness(.9) contrast(1.25) saturate(1.1)}
 .pv::after{content:attr(data-cue);position:absolute;left:12px;bottom:12px;padding:9px 12px;border-radius:2px;background:#0c0d0de0;font-size:15px;line-height:1;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
 .shots img,.grid img{cursor:pointer}
 @media(hover:hover){.pv:hover::after{opacity:1;transform:none}}
@@ -105,7 +113,7 @@ dialog iframe,dialog video{background:#000;border:0;width:min(100%,calc((100dvh 
  header picture img{inset:0;width:100%;height:74%;object-position:50% 30%;-webkit-mask-image:none;mask-image:none}
  header::after{background:linear-gradient(#0c0d0d99,#0c0d0d00 22%,#0c0d0d00 38%,#0c0d0dd0 60%,#0c0d0d 73%)}
  .intro{gap:28px 48px;margin-left:0;padding-left:max(5vw,18px);padding-bottom:48px}
- .intro,.info,.tall,.pair{grid-template-columns:minmax(0,1fr)}
+ .intro,.info,.tall,.flip.tall,.pair,.side{grid-template-columns:minmax(0,1fr)}
  .shots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
  .shots img:first-child,.shots .pv{grid-area:1/1/2/3}
  .tall .shots{order:0;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -134,12 +142,13 @@ dialog iframe,dialog video{background:#000;border:0;width:min(100%,calc((100dvh 
 <main>
  <section class="pad" aria-label="Brands"><div class="brands"><p>Brands I’ve edited for</p><figure><img src="stills/logo-charged.png" alt="Charged Pro"><figcaption>A Coca-Cola brand</figcaption></figure><img src="stills/logo-fanta.png" alt="Fanta"><img src="stills/logo-lumio.png" alt="Lumio"></div></section>
  <div id="work" class="pad"></div>
- <section class="more pad" id="unaired"><h2>Unaired and demo work</h2><p class="lead">Made for Charged but never released, so there are no view counts here. Judge the craft.</p><div class="grid" id="grid"></div></section>
+ <section class="more pad" id="unaired"><h2>Unaired and demo work</h2><p class="lead">Made for Charged, never released.</p><div class="grid" id="grid"></div></section>
+ <section class="own pad" id="personal"><h2>Personal projects</h2><p class="lead">Edited and animated entirely by me. They got me my first editing job.</p><div id="own"></div><p class="lead">Practice work, not for clients. Uses internet footage and very few AI images.</p></section>
 </main>
 <footer id="contact" class="pad">
  <h2>Need an editor for your next story?</h2>
  <div class="btns"><a class="btn main" href="mailto:stewartsamuel2k1@gmail.com">stewartsamuel2k1@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/stewart-s-b13340251/" target="_blank" rel="noopener">LinkedIn</a></div>
- <dl class="foot"><div><dt>Experience</dt><dd>Professional video editor since May 2026</dd></div><div><dt>Editing and animation</dt><dd>Premiere Pro, After Effects</dd></div><div><dt>AI video and voice</dt><dd>Higgsfield, ElevenLabs</dd></div><div><dt>AI-assisted editing</dt><dd>Claude Code (Opus 5.6), ChatGPT Codex (GPT-6.3 Astra)</dd></div><div><dt>Looking for</dt><dd>Full-time roles, based in Bengaluru</dd></div></dl>
+ <dl class="foot"><div><dt>Experience</dt><dd>Professional video editor since May 2026</dd></div><div><dt>Editing and animation</dt><dd>Premiere Pro, After Effects, Photoshop</dd></div><div><dt>AI video and voice</dt><dd>Higgsfield, ElevenLabs</dd></div><div><dt>AI-assisted editing</dt><dd>Claude Code (Opus 5.6), ChatGPT Codex (GPT-6.3 Astra)</dd></div><div><dt>Looking for</dt><dd>Full-time roles, based in Bengaluru</dd></div></dl>
 </footer>
 <dialog class="sheet" id="charged-more" aria-label="More Charged work"><div class="in"><button class="btn x">Close</button><h2>More Charged work</h2><div class="grid" id="grid2"></div></div></dialog>
 <dialog class="sheet" id="fanta-more" aria-label="More Fanta work"><div class="in"><button class="btn x">Close</button><h2>More Fanta work</h2><div class="grid" id="grid3"></div></div></dialog>
@@ -149,23 +158,28 @@ dialog iframe,dialog video{background:#000;border:0;width:min(100%,calc((100dvh 
 {
 const brands=[
  {logo:'charged',name:'Charged Pro',note:'An energy drink from The Coca-Cola Company',pair:1,more:'charged-more',films:[
-  {id:'adla',t:'Adla Badli Ka Badla',b:'Go-kart brand film',l:'It opens like a chaotic behind-the-scenes shoot, asks you to rotate your phone, then turns into a cinematic go-kart ad.',n:'35.2M',s:'views: 28.2M on Instagram, 7M on YouTube',c:'Cut the story, timed the subtitles to the jokes and animated the lightning that hits with every sip.',i:['adla-1','adla-2','adla-3'],r:'9/16'},
-  {id:'baju',t:'Baju Sarak',b:'Mumbai launch film',l:'The film that opened Charged’s Mumbai launch: a street shoot full of banter that flips into a cinematic bike ad.',n:'1M+',s:'views: 989K on YouTube, 49.1K on Instagram',c:'Shaped the banter into a story, set the subtitles and animated the lightning.',i:['baju-1','baju-2','baju-3'],r:'9/16'}]},
- {logo:'fanta',name:'Fanta',note:'',films:[
-  {id:'fanta',tall:1,more:1,t:'Fined to Be a Cutie',b:'Prank film',l:'A prank only works if the reveal lands, so I built the whole edit around that moment.',n:'258K',s:'views on Instagram',c:'Paced the prank, set the subtitles and animated the stickers, score table and title.',i:['fanta-1','fanta-2','fanta-3'],r:'9/16'}]},
+  {id:'adla',t:'Adla Badli Ka Badla',b:'Go-kart brand film',n:'35M+',s:'views across YouTube and Instagram',c:'Story edit, subtitles, lightning animation',i:['adla-1','adla-2','adla-3'],r:'9/16'},
+  {id:'baju',t:'Baju Sarak',b:'Mumbai launch film',n:'1M+',s:'views across YouTube and Instagram',c:'Story edit, subtitles, lightning animation',i:['baju-1','baju-2','baju-3'],r:'9/16'}]},
+ {logo:'fanta',name:'Fanta',note:'',more:window.SHOW_MORE_FANTA&&'fanta-more',films:[
+  {id:'fanta',tall:1,t:'Fined to Be a Cutie',b:'Prank film',n:'258K',s:'views on Instagram',c:'Pacing, subtitles, sticker animation',i:['fanta-1','fanta-2','fanta-3'],r:'9/16'},
+  {id:'secret1',tall:1,flip:1,t:'Secret Fanta',b:'Christmas gift-swap film, Part 1',n:'GPT-6.3 Astra',s:'for the pacing, CG and sound design',c:'Guided the AI and added the human touch',v:'2K views on Instagram, just released',i:['secret-1','secret-2','secret-3'],r:'9/16'}]},
  {logo:'lumio',name:'Lumio',note:'',films:[
-  {id:'lumio',t:'Lumio Aura 5',b:'Long-form product film',l:'Turned technical sound features into something easy to follow, using text animation and motion graphics across a 9-minute film.',n:'273K',s:'views on YouTube',c:'Edited all 9 minutes, animated the text and graphics, and made the AI visuals.',i:['lumio-1','lumio-2','lumio-3'],r:'16/9'}]}];
+  {id:'lumio',t:'Lumio Aura 5',b:'Long-form product film',n:'273K',s:'views on YouTube',c:'Animation and visuals that keep a long film engaging',i:['lumio-1','lumio-2','lumio-3'],r:'16/9'}]}];
 const unaired=[
- {id:'retail',half:1,tag:'Retail video',t:'Two Flavours, One Charge',b:'AI-generated product film with splashes, pours and lightning.',still:'retail-1',r:'9/16'},
- {id:'asmr',half:1,tag:'ASMR ad',t:'Charged ASMR',b:'Live-action ASMR with an AI-generated cobra.',r:'9/16'},
- {id:'liveanime',demo:1,wide:1,tag:'Pitch demo',still:'hero-cover',t:'Charged Hero',b:'AI-generated film mixing real-life and anime looks.',r:'4/3'},
- {id:'gojo',demo:1,wide:1,tag:'Pitch demo',still:'gojo-cover',t:'Gojo anime',b:'An unofficial AI recreation of Satoru Gojo from Jujutsu Kaisen, kept consistent from shot to shot.',r:'16/9'}];
+ {id:'retail',half:1,tag:'Retail video',t:'Two Flavours, One Charge',b:'AI-generated product film',still:'retail-1',r:'9/16'},
+ {id:'asmr',half:1,tag:'ASMR ad',t:'Charged ASMR',b:'Live action with an AI-generated cobra',r:'9/16'},
+ {id:'liveanime',demo:1,wide:1,tag:'Pitch demo',still:'hero-cover',t:'Charged Hero',b:'AI-generated, real life meets anime',r:'4/3'},
+ {id:'gojo',demo:1,wide:1,tag:'Pitch demo',still:'gojo-colour',t:'Gojo anime',b:'Unofficial, AI-generated',r:'16/9'}];
+const own=[
+ {id:'rome',t:'The Roman Empire in 100 seconds',b:'History explainer, 1 minute 40 seconds',c:'Edit and animation',i:['rome-1','rome-2','rome-3'],r:'16/9'},
+ {id:'obama',tall:1,t:'Michelle Obama’s biggest fear',b:'Vertical podcast edit, 43 seconds',c:'Captions and animated scenes',i:['obama-1','obama-2','obama-3'],r:'9/16'},
+ {id:'cafe',side:1,t:'Why Rameshwaram Cafe works',b:'Business explainer, 51 seconds',c:'Edit and animation',i:['cafe-1','cafe-2','cafe-3'],r:'16/9'}];
 const quick=[
  {id:'shooter',still:'shooter-cover',t:'Farthest Shooter',b:'Basketball challenge',r:'9/16'},
  {id:'vox2',still:'vox-cover',t:'Vox Pop',b:'Street interviews',r:'9/16'},
  {id:'bts',still:'bts-cover',t:'Musical Chair',b:'Improv',r:'9/16'}];
 const soon=[
- {id:'secret1',src:'fanta/secret1.jpg',t:'Secret Fanta',b:'Office gift-swap film. Edited start to finish with GPT-6.3 Astra, from pacing to sound, with a human touch.',r:'9/16'},
+ {id:'secret2',src:'fanta/secret2.jpg',t:'Secret Fanta, Part 2',b:'Continues from Part 1',r:'9/16'},
  {id:'snacks',src:'fanta/snacks.jpg',t:'Pick Your Snack',b:'Animated product post',r:'9/16'}];
 const show=v=>!v.demo||window.SHOW_DEMO_FILMS, L=window.LINKS||{};
 const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href.replace(/"/g,'%22'):''}catch{return ''}};
@@ -176,8 +190,9 @@ const embed=l=>{let m;
 const watch=v=>{const l=L[v.id]||{},e=embed(l)||(/^(videos|fanta)\/[\w-]+\.mp4$/.test(l.file||'')?l.file:''),ig=safe(l.instagram);
  return e||ig?`<div class="btns">${e?`<button class="btn main" data-e="${e.replace(/&/g,'&amp;')}" data-r="${v.r}" data-t="${v.t}">Play video</button>`:''}${ig?`<a class="btn${e?'':' main'}" href="${ig}" target="_blank" rel="noopener">Watch on Instagram</a>`:''}</div>`:'<p class="soft">Video link coming soon</p>'};
 const pic=(n,t)=>`<img src="stills/${n}.jpg" alt="Still from ${t}" loading="lazy">`;
-const film=v=>`<article data-id="${v.id}" class="film ${v.tall?'tall':''}"><div class="shots">${v.i.map(n=>pic(n,v.t)).join('')}</div><div class="info"><div><h2>${v.t}</h2><p class="soft" style="margin-top:10px">${v.b}</p><p class="line">${v.l}</p></div><div class="stat"><span class="num fig">${v.n}</span><p>${v.s}</p><p class="did"><span class="soft">What I did:</span> ${v.c}</p><div style="margin-top:18px">${watch(v)}${v.more&&window.SHOW_MORE_FANTA?'<button class="btn" data-open="fanta-more" style="margin-top:10px">See more Fanta work</button>':''}</div></div></div></article>`;
-document.getElementById('work').innerHTML=brands.map(b=>`<section class="brand" aria-label="${b.name}"><div class="bhead"><img src="stills/logo-${b.logo}.png" alt="${b.name}">${b.note?`<p>${b.note}</p>`:''}</div><div class="${b.pair?'pair':''}">${b.films.map(film).join('')}</div>${b.more?`<button class="btn" data-open="${b.more}" style="margin-top:clamp(32px,4vw,52px)">See more ${b.logo==='charged'?'Charged':b.name} work</button>`:''}</section>`).join('');
+const film=v=>`<article data-id="${v.id}" class="film ${v.tall?'tall':v.side?'side':''}${v.flip?' flip':''}"><div class="shots">${v.i.map(n=>pic(n,v.t)).join('')}</div><div class="info"><div>${v.n?`<h2>${v.t}</h2>`:`<h3>${v.t}</h3>`}<p class="soft" style="margin-top:10px">${v.b}</p></div><div class="stat">${v.n?`<span class="num fig">${v.n}</span><p>${v.s}</p>`:''}<p class="did"><span class="soft">What I did:</span> ${v.c}</p>${v.v?`<p class="soft" style="margin-top:6px">${v.v}</p>`:''}<div style="margin-top:18px">${watch(v)}</div></div></div></article>`;
+document.getElementById('work').innerHTML=brands.map(b=>`<section class="brand" aria-label="${b.name}"><div class="bhead"><img src="stills/logo-${b.logo}.png" alt="${b.name}">${b.note?`<p>${b.note}</p>`:''}</div><div class="${b.pair?'pair':''}">${b.films.map(film).join('')}</div>${b.more?`<button class="btn all" data-open="${b.more}">See more ${b.logo==='charged'?'Charged':b.name} work</button>`:''}</section>`).join('');
+document.getElementById('own').innerHTML=own.map(film).join('');
 const card=v=>`<article data-id="${v.id}" class="${v.wide?'wide':v.half?'half':''}">${v.src?`<img src="${v.src}" alt="Still from ${v.t}" loading="lazy">`:pic(v.still||v.id,v.t)}${v.tag?`<span class="tag">${v.tag}</span>`:''}<h3>${v.t}</h3><p class="soft">${v.b}</p>${watch(v)}</article>`;
 const fill=(id,l)=>document.getElementById(id).innerHTML=l.filter(show).map(card).join('');
 fill('grid',unaired);fill('grid2',quick);
