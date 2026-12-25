@@ -21,7 +21,7 @@ h1,h2,h3,.num{font-stretch:75%;font-weight:600;line-height:1}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .pad{padding-inline:max(5vw,18px)}
 header{position:relative;min-height:min(100svh,1000px);display:grid;align-content:space-between;isolation:isolate}
-header>img{position:absolute;inset:0;z-index:-2;object-position:36% 100%}
+header>img{position:absolute;inset:0;margin-inline:auto;width:min(72%,860px);z-index:-2;object-position:50% 22%;background:none;filter:brightness(1.12);-webkit-mask-image:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000);mask-image:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000)}
 header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0d0d99,#0c0d0d00 26%,#0c0d0d00 42%,#0c0d0dd9 80%,#0c0d0d)}
 nav{display:flex;justify-content:space-between;gap:20px;padding-block:14px}
 nav div{display:flex;gap:22px}
@@ -37,15 +37,31 @@ h1{font-size:clamp(64px,9.5vw,150px);line-height:.84;margin-left:-.03em}
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--red);border-color:var(--red);color:#170603}
 .btn.main:hover{background:#ff705a}
-.film{padding-block:clamp(56px,8vw,120px)}
-.film+.film{border-top:1px solid var(--line)}
+.brands{display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(36px,7vw,110px);padding-block:36px;border-block:1px solid var(--line)}
+.brands p{color:var(--soft);margin-right:auto}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;line-height:1.3;margin-top:8px}
+.brands img{width:auto;height:42px;background:none;object-fit:contain}
+.brands img[src*=charged]{height:78px}.brands img[src*=fanta]{height:76px}
+.brand{padding-block:clamp(52px,7vw,100px)}
+.brand+.brand{border-top:1px solid var(--line)}
+.bhead{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-bottom:clamp(26px,3vw,44px)}
+.bhead img{width:auto;height:112px;background:none;object-fit:contain}
+.bhead img[src*=lumio]{height:52px}
+.bhead p{color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(20px,3vw,44px)}
+.pair .film{padding:0;border:0}
+.pair .info{display:block;margin-top:22px}.pair .stat{margin-top:22px}
+.pair h2{font-size:clamp(34px,3.6vw,54px)}
+.did{margin-top:18px;max-width:32em}
+.tag{display:inline-block;color:var(--ink);border:1px solid #f1eee84d;border-radius:2px;font-size:14px;line-height:1;padding:6px 8px;margin-top:14px}
+.lead{color:var(--soft);max-width:38em;margin-top:14px}
+.sheet{padding:0;overflow:auto;background:#0c0d0d}
+.sheet[open]{display:block}
+.sheet .in{padding:26px max(5vw,18px) 60px}
+.sheet .btn.x{position:static;float:right}
 .shots{display:grid;gap:8px;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
 .shots img{aspect-ratio:16/9}
 .shots img:first-child{grid-row:1/3}
-.film:nth-child(even) .shots{grid-template-columns:1fr 2fr}
-.film:nth-child(even) .shots img:first-child{grid-column:2}
-.film:nth-child(even) .shots img:nth-child(2){grid-column:1;grid-row:1}
-.film:nth-child(even) .shots img:nth-child(3){grid-column:1;grid-row:2}
 .info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 6vw;margin-top:30px}
 h2{font-size:clamp(38px,5vw,72px)}
 .line{font-size:clamp(18px,1.7vw,22px);line-height:1.42;margin-top:16px;max-width:32em}
@@ -56,41 +72,56 @@ h2{font-size:clamp(38px,5vw,72px)}
 .tall .info{display:block;margin:0}.tall .stat{margin-top:32px}
 .tall .shots{grid-template:none;grid-template-columns:repeat(3,minmax(0,1fr));order:2}
 .tall .shots img,.tall .shots img:first-child{aspect-ratio:9/16;grid-area:auto!important}
-.film.v .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
 .more{background:#151616;padding-block:clamp(56px,8vw,110px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 14px;margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 14px;margin-top:36px}
+.grid article{grid-column:span 2}.grid article.half{grid-column:span 3}
 .grid img{height:auto;aspect-ratio:4/5;object-position:50% 45%}
+.grid .half img{aspect-ratio:4/3;object-position:50% 30%}
+#unaired .half img{aspect-ratio:1}
+#unaired .half img[src*=retail]{object-position:50% 3%}
 .grid h3{font-size:26px;margin-top:14px}
 .grid p{margin-top:6px;font-size:16px;line-height:1.4}
 .grid .btn{margin-top:12px}
-.wide{grid-column:1/-1}.wide img{aspect-ratio:21/9;object-position:50% 60%}
+.grid .wide{grid-column:span 3}.grid .wide img{aspect-ratio:16/9;object-position:50% 60%}
+/* Silent preview clips: play on hover, or when centred on a phone */
+.pv{position:relative;display:block;overflow:hidden;cursor:pointer}
+.shots .pv{grid-row:1/3}
+.tall .shots .pv{grid-area:auto}
+.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.pv.on video{opacity:1}
+.pv::after{content:attr(data-cue);position:absolute;left:12px;bottom:12px;padding:9px 12px;border-radius:2px;background:#0c0d0de0;font-size:15px;line-height:1;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.shots img,.grid img{cursor:pointer}
+@media(hover:hover){.pv:hover::after{opacity:1;transform:none}}
 footer{padding-block:clamp(64px,9vw,130px) 40px}
 footer h2{font-size:clamp(44px,8vw,120px);max-width:9em}
-.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .foot dt{color:var(--soft)}
 dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:64px 16px 16px;background:#050505f2;color:var(--ink)}
 dialog[open]{display:grid;place-items:center}
 dialog iframe,dialog video{background:#000;border:0;width:min(100%,calc((100dvh - 90px)*var(--r)));aspect-ratio:var(--r)}
-dialog .btn{position:absolute;top:10px;right:16px}
+#player .btn{position:absolute;top:10px;right:16px}
 @media(max-width:820px){
- header>img{height:74%;object-position:42% 50%}
+ header>img{width:100%;height:74%;object-position:50% 30%;-webkit-mask-image:none;mask-image:none}
  header::after{background:linear-gradient(#0c0d0d99,#0c0d0d00 22%,#0c0d0d00 38%,#0c0d0dd0 60%,#0c0d0d 73%)}
- .intro,.info,.tall{grid-template-columns:minmax(0,1fr)}
+ .intro,.info,.tall,.pair{grid-template-columns:minmax(0,1fr)}
  .views{text-align:left}
- .shots,.film:nth-child(even) .shots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
- .shots img:first-child,.film:nth-child(even) .shots img:first-child{grid-area:1/1/2/3}
- .film:nth-child(even) .shots img:nth-child(2){grid-area:2/1}.film:nth-child(even) .shots img:nth-child(3){grid-area:2/2}
- .tall .shots{order:0}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .wide img{aspect-ratio:4/3}
+ .shots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .shots img:first-child,.shots .pv{grid-area:1/1/2/3}
+ .tall .shots{order:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid article,.grid article.half{grid-column:span 3}.grid .wide{grid-column:1/-1}
+ .grid .half img,#unaired .half img{aspect-ratio:4/5}
+ .grid .btn{padding:0 14px}
+ .brands p{width:100%}.brands{gap:18px 26px}.brands img{height:22px}.brands img[src*=charged]{height:52px}.brands img[src*=fanta]{height:52px}
+ .brands figcaption{font-size:12px}
+ .bhead img{height:88px}.bhead img[src*=lumio]{height:40px}
  .foot{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pv::after,.pv video{transition:none}}
 </style>
 </head>
 <body>
 <header>
- <img src="stills/adla-hero.jpg" alt="Still from Adla Badli Ka Badla: a woman in a denim jacket looking across a go-kart track" fetchpriority="high">
+ <img src="stills/stewart.jpg" alt="Stewart S at night, standing in front of a lit-up terrace cafe with searchlights in the sky" fetchpriority="high">
  <nav class="pad"><a href="#work">Work</a><div><a href="https://www.linkedin.com/in/stewart-s-b13340251/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a></div></nav>
  <div class="intro pad">
   <div><h1>Stewart S</h1><p class="role">Story-driven video editor, Bengaluru</p>
@@ -100,48 +131,75 @@ dialog .btn{position:absolute;top:10px;right:16px}
  </div>
 </header>
 <main>
+ <section class="pad" aria-label="Brands"><div class="brands"><p>Brands I’ve edited for</p><figure><img src="stills/logo-charged.png" alt="Charged Pro"><figcaption>A Coca-Cola brand</figcaption></figure><img src="stills/logo-fanta.png" alt="Fanta"><img src="stills/logo-lumio.png" alt="Lumio"></div></section>
  <div id="work" class="pad"></div>
- <section class="more pad"><h2>More short-form work</h2><div class="grid" id="grid"></div></section>
+ <section class="more pad" id="unaired"><h2>Unaired and demo work</h2><p class="lead">Made for Charged but never released, so there are no view counts here. Judge the craft.</p><div class="grid" id="grid"></div></section>
 </main>
 <footer id="contact" class="pad">
  <h2>Need an editor for your next story?</h2>
  <div class="btns"><a class="btn main" href="mailto:stewartsamuel2k1@gmail.com">stewartsamuel2k1@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/stewart-s-b13340251/" target="_blank" rel="noopener">LinkedIn</a></div>
- <dl class="foot"><div><dt>Experience</dt><dd>Professional video editor since May 2026</dd></div><div><dt>Editing and animation</dt><dd>Premiere Pro, After Effects</dd></div><div><dt>AI video and voice</dt><dd>Higgsfield, ElevenLabs, Claude Code</dd></div><div><dt>Looking for</dt><dd>Full-time roles, based in Bengaluru</dd></div></dl>
+ <dl class="foot"><div><dt>Experience</dt><dd>Professional video editor since May 2026</dd></div><div><dt>Editing and animation</dt><dd>Premiere Pro, After Effects</dd></div><div><dt>AI video and voice</dt><dd>Higgsfield, ElevenLabs</dd></div><div><dt>AI-assisted editing</dt><dd>Claude Code (Opus 5.6), ChatGPT Codex (GPT-6.3 Astra)</dd></div><div><dt>Looking for</dt><dd>Full-time roles, based in Bengaluru</dd></div></dl>
 </footer>
+<dialog class="sheet" id="charged-more" aria-label="More Charged work"><div class="in"><button class="btn x">Close</button><h2>More Charged work</h2><div class="grid" id="grid2"></div></div></dialog>
+<dialog class="sheet" id="fanta-more" aria-label="More Fanta work"><div class="in"><button class="btn x">Close</button><h2>More Fanta work</h2><div class="grid" id="grid3"></div></div></dialog>
 <dialog id="player" aria-label="Video player"><button class="btn" id="close">Close</button><div id="frame" style="display:contents"></div></dialog>
 <script src="links.js"></script>
 <script>
 {
-const films=[
- {id:'adla',t:'Adla Badli Ka Badla',b:'Charged, live-action brand film',l:'My first video for Charged. It reached 35.2M views across Instagram and YouTube.',n:'35.2M',s:'views: 28.2M on Instagram, 7M on YouTube',c:'Edit, subtitles, zap overlay animation',i:['adla-1','adla-2','adla-3'],r:'9/16'},
- {id:'gojo',demo:1,t:'Gojo anime',b:'Charged, AI-generated demo film',l:'Kept one character consistent from shot to shot in a fully AI-generated film.',n:'100% AI',s:'footage, cut by hand in Premiere Pro',c:'AI direction, edit',i:['gojo-1','gojo-2','gojo-3'],r:'16/9'},
- {id:'baju',t:'Baju Sarak',b:'Charged, live-action brand film',l:'The first video for Charged’s Mumbai launch. It passed 1M views across YouTube and Instagram.',n:'1M+',s:'views: 989K on YouTube, 49.1K on Instagram',c:'Edit, subtitles, zap overlay animation',i:['baju-1','baju-2','baju-3'],r:'9/16'},
- {id:'lumio',t:'Lumio Aura 5',b:'Lumio, long-form product film',l:'Turned technical sound features into something easy to follow, using text animation and motion graphics across a 9-minute film.',n:'273K',s:'views on YouTube',c:'Edit, text animation, animated elements, AI visuals',i:['lumio-1','lumio-2','lumio-3'],r:'16/9'},
- {id:'fanta',tall:1,t:'Fined to Be a Cutie',b:'Fanta, prank film',l:'A prank film where everything depends on the reveal, so I built the edit around that moment.',n:'258K',s:'views on Instagram',c:'Edit, subtitles, animated assets and elements',i:['fanta-1','fanta-2','fanta-3'],r:'9/16'}];
-const more=[
- {id:'liveanime',demo:1,wide:1,t:'Live action + Anime',b:'Charged, AI-generated demo film',r:'4/3'},
- {id:'skater',t:'OG Skater',b:'Charged, improv ad. 53K views',r:'9/16'},
- {id:'shooter',t:'Farthest Shooter',b:'Charged, challenge video',r:'9/16'},
- {id:'bts',t:'Musical Chair',b:'Charged, behind the scenes',r:'9/16'},
- {id:'running',t:'Running',b:'Charged, challenge video',r:'9/16'},
- {id:'vox1',t:'Vox Pop 1',b:'Charged, street interviews',r:'9/16'},
- {id:'vox2',t:'Vox Pop 2',b:'Charged, street interviews',r:'9/16'}];
+const brands=[
+ {logo:'charged',name:'Charged Pro',note:'An energy drink from The Coca-Cola Company',pair:1,more:'charged-more',films:[
+  {id:'adla',t:'Adla Badli Ka Badla',b:'Go-kart brand film',l:'It opens like a chaotic behind-the-scenes shoot, asks you to rotate your phone, then turns into a cinematic go-kart ad.',n:'35.2M',s:'views: 28.2M on Instagram, 7M on YouTube',c:'Cut the story, timed the subtitles to the jokes and animated the lightning that hits with every sip.',i:['adla-1','adla-2','adla-3'],r:'9/16'},
+  {id:'baju',t:'Baju Sarak',b:'Mumbai launch film',l:'The film that opened Charged’s Mumbai launch: a street shoot full of banter that flips into a cinematic bike ad.',n:'1M+',s:'views: 989K on YouTube, 49.1K on Instagram',c:'Shaped the banter into a story, set the subtitles and animated the lightning.',i:['baju-1','baju-2','baju-3'],r:'9/16'}]},
+ {logo:'fanta',name:'Fanta',note:'',films:[
+  {id:'fanta',tall:1,more:1,t:'Fined to Be a Cutie',b:'Prank film',l:'A prank only works if the reveal lands, so I built the whole edit around that moment.',n:'258K',s:'views on Instagram',c:'Paced the prank, set the subtitles and animated the stickers, score table and title.',i:['fanta-1','fanta-2','fanta-3'],r:'9/16'}]},
+ {logo:'lumio',name:'Lumio',note:'',films:[
+  {id:'lumio',t:'Lumio Aura 5',b:'Long-form product film',l:'Turned technical sound features into something easy to follow, using text animation and motion graphics across a 9-minute film.',n:'273K',s:'views on YouTube',c:'Edited all 9 minutes, animated the text and graphics, and made the AI visuals.',i:['lumio-1','lumio-2','lumio-3'],r:'16/9'}]}];
+const unaired=[
+ {id:'retail',half:1,tag:'Retail video',t:'Two Flavours, One Charge',b:'AI-generated product film with splashes, pours and lightning.',still:'retail-1',r:'9/16'},
+ {id:'asmr',half:1,tag:'ASMR ad',t:'Charged ASMR',b:'Live-action ASMR with an AI-generated cobra.',r:'9/16'},
+ {id:'gojo',demo:1,wide:1,tag:'Pitch demo',still:'gojo-cover',t:'Gojo anime',b:'An unofficial AI recreation of Satoru Gojo from Jujutsu Kaisen, kept consistent from shot to shot.',r:'16/9'},
+ {id:'liveanime',demo:1,wide:1,tag:'Pitch demo',still:'hero-cover',t:'Charged Hero',b:'AI-generated film mixing real-life and anime looks.',r:'4/3'}];
+const quick=[
+ {id:'shooter',still:'shooter-cover',t:'Farthest Shooter',b:'Basketball challenge',r:'9/16'},
+ {id:'vox2',still:'vox-cover',t:'Vox Pop',b:'Street interviews',r:'9/16'},
+ {id:'bts',still:'bts-cover',t:'Musical Chair',b:'Improv',r:'9/16'}];
+const soon=[
+ {id:'secret1',src:'fanta/secret1.jpg',t:'Secret Fanta',b:'Office gift-swap film. Edited start to finish with GPT-6.3 Astra, from pacing to sound, with a human touch.',r:'9/16'},
+ {id:'snacks',src:'fanta/snacks.jpg',t:'Pick Your Snack',b:'Animated product post',r:'9/16'}];
 const show=v=>!v.demo||window.SHOW_DEMO_FILMS, L=window.LINKS||{};
 const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href.replace(/"/g,'%22'):''}catch{return ''}};
 const embed=l=>{let m;
  if(m=(l.youtube||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/))return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';
  if(m=(l.vimeo||'').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(m[2]?'&h='+m[2]:'');
  return ''};
-const watch=v=>{const l=L[v.id]||{},e=embed(l)||(/^videos\/[\w-]+\.mp4$/.test(l.file||'')?l.file:''),ig=safe(l.instagram);
+const watch=v=>{const l=L[v.id]||{},e=embed(l)||(/^(videos|fanta)\/[\w-]+\.mp4$/.test(l.file||'')?l.file:''),ig=safe(l.instagram);
  return e||ig?`<div class="btns">${e?`<button class="btn main" data-e="${e.replace(/&/g,'&amp;')}" data-r="${v.r}" data-t="${v.t}">Play video</button>`:''}${ig?`<a class="btn${e?'':' main'}" href="${ig}" target="_blank" rel="noopener">Watch on Instagram</a>`:''}</div>`:'<p class="soft">Video link coming soon</p>'};
 const pic=(n,t)=>`<img src="stills/${n}.jpg" alt="Still from ${t}" loading="lazy">`;
-document.getElementById('work').innerHTML=films.filter(show).map(v=>`<article class="film ${v.tall?'tall':''}"><div class="shots">${v.i.map(n=>pic(n,v.t)).join('')}</div><div class="info"><div><h2>${v.t}</h2><p class="soft" style="margin-top:10px">${v.b}</p><p class="line">${v.l}</p></div><div class="stat"><span class="num fig">${v.n}</span><p>${v.s}</p><p class="credit"><span class="soft">My role:</span> ${v.c}</p><div style="margin-top:18px">${watch(v)}</div></div></div></article>`).join('');
-document.getElementById('grid').innerHTML=more.filter(show).map(v=>`<article class="${v.wide?'wide':''}">${pic(v.id,v.t)}<h3>${v.t}</h3><p class="soft">${v.b}</p>${watch(v)}</article>`).join('');
+const film=v=>`<article data-id="${v.id}" class="film ${v.tall?'tall':''}"><div class="shots">${v.i.map(n=>pic(n,v.t)).join('')}</div><div class="info"><div><h2>${v.t}</h2><p class="soft" style="margin-top:10px">${v.b}</p><p class="line">${v.l}</p></div><div class="stat"><span class="num fig">${v.n}</span><p>${v.s}</p><p class="did"><span class="soft">What I did:</span> ${v.c}</p><div style="margin-top:18px">${watch(v)}${v.more&&window.SHOW_MORE_FANTA?'<button class="btn" data-open="fanta-more" style="margin-top:10px">See more Fanta work</button>':''}</div></div></div></article>`;
+document.getElementById('work').innerHTML=brands.map(b=>`<section class="brand" aria-label="${b.name}"><div class="bhead"><img src="stills/logo-${b.logo}.png" alt="${b.name}">${b.note?`<p>${b.note}</p>`:''}</div><div class="${b.pair?'pair':''}">${b.films.map(film).join('')}</div>${b.more?`<button class="btn" data-open="${b.more}" style="margin-top:clamp(32px,4vw,52px)">See more ${b.logo==='charged'?'Charged':b.name} work</button>`:''}</section>`).join('');
+const card=v=>`<article data-id="${v.id}" class="${v.wide?'wide':v.half?'half':''}">${v.src?`<img src="${v.src}" alt="Still from ${v.t}" loading="lazy">`:pic(v.still||v.id,v.t)}${v.tag?`<span class="tag">${v.tag}</span>`:''}<h3>${v.t}</h3><p class="soft">${v.b}</p>${watch(v)}</article>`;
+const fill=(id,l)=>document.getElementById(id).innerHTML=l.filter(show).map(card).join('');
+fill('grid',unaired);fill('grid2',quick);
+fill('grid3',soon);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll('.sheet .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+// Moving pictures: previews/<id>.mp4 loads only when needed, always muted.
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData,mouse=matchMedia('(hover:hover)').matches;
+const play=p=>{if(calm)return;let v=p.querySelector('video');
+ if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.style.objectPosition=getComputedStyle(p.firstElementChild).objectPosition;
+  v.onplaying=()=>p.classList.toggle('on',p.live);v.src='previews/'+p.dataset.id+'.mp4';p.append(v)}
+ p.live=true;if(v.readyState>2)v.currentTime=0;v.play().catch(()=>{})};
+const stop=p=>{p.live=false;p.classList.remove('on');p.querySelector('video')?.pause()};
+const seen=mouse?null:new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.target):stop(e.target)),{rootMargin:'-30% 0px -30% 0px',threshold:.35});
+document.querySelectorAll('article[data-id]').forEach(a=>{const im=a.querySelector('img'),b=a.querySelector('.btn.main'),p=document.createElement('span');
+ p.className='pv';p.dataset.id=a.dataset.id;p.dataset.cue=b?b.textContent:'';im.replaceWith(p);p.append(im);
+ if(b)a.querySelectorAll('.pv,.shots>img').forEach(x=>x.onclick=()=>b.click());
+ if(mouse){p.onmouseenter=()=>play(p);p.onmouseleave=()=>stop(p)}else seen.observe(p)});
 const d=document.getElementById('player'),f=document.getElementById('frame');
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b)return;
- const own=b.dataset.e.startsWith('videos/'),x=document.createElement(own?'video':'iframe');x.src=b.dataset.e;x.title=b.dataset.t;
+ const own=/^(videos|fanta)\//.test(b.dataset.e),x=document.createElement(own?'video':'iframe');x.src=b.dataset.e;x.title=b.dataset.t;
  if(own){x.controls=x.autoplay=x.playsInline=true;x.controlsList='nodownload'}else{x.allow='autoplay; fullscreen; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}
- d.style.setProperty('--r',b.dataset.r);f.replaceChildren(x);d.showModal()});
+ d.style.setProperty('--r',b.dataset.r);document.querySelectorAll('.pv').forEach(stop);f.replaceChildren(x);d.showModal()});
 document.getElementById('close').onclick=()=>d.close();
 d.onclose=()=>f.replaceChildren();
 }
